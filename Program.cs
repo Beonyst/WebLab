@@ -11,7 +11,7 @@ namespace WebLab
             // Подключение к MySQL/MariaDB (база данных books_db)
             builder.Services.AddSingleton(new WebLab.Models.DbConfig(
                 builder.Configuration.GetConnectionString("BooksDb")
-                    ?? "server=localhost;port=3306;database=books_db;user=root;password=root"));
+                ?? "Server=127.0.0.1;Port=3306;Database=books_db;Uid=root;Pwd=root;Connection Timeout=5;Pooling=true"));
 
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();

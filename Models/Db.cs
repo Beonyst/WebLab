@@ -39,6 +39,7 @@ namespace WebLab.Models
         public string Date => CreatedAt.ToString("dd.MM.yyyy HH:mm");
     }
 
+
     // Доступ к данным (SELECT / INSERT) через MySQL/MariaDB
     public static class BookRepository
     {
@@ -180,5 +181,7 @@ namespace WebLab.Models
 
             cmd.ExecuteNonQuery();
         }
+
+
     }
 }
