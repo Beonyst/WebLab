@@ -12,8 +12,8 @@
    либо через XAMPP / установщик MySQL для Windows).
 2. Создать базу, таблицы и тестовые данные:
    ```
-   mysql -uroot -p < schema.sql
-   mysql -uroot -p < seed.sql
+   mysql --default-character-set=utf8mb4 -u root -p < schema.sql
+   mysql --default-character-set=utf8mb4 -u root -p < seed.sql
    ```
 3. Проверить строку подключения в `appsettings.json`
    (`ConnectionStrings:BooksDb`) — сервер, порт, имя БД, пользователь и пароль
