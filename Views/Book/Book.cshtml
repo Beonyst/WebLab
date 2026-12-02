@@ -2,6 +2,7 @@
 @{
     var book = ViewData["Book"] as Book ?? new Book();
     var reviews = ViewData["Reviews"] as List<Review> ?? new List<Review>();
+    var selectedGenres = ViewData["SelectedGenres"] as List<string> ?? new List<string>();
 
     var avg = reviews.Count > 0
         ? reviews.Average(r => r.Rating ?? 0)
@@ -27,14 +28,14 @@
 
         <nav class="nav container">
 
-            <a href="/index.html" class="logo">
+            <a href="/" class="logo">
                 Библиотекарь
             </a>
 
             <ul class="nav-links">
 
                 <li>
-                    <a href="/index.html">
+                    <a href="/">
                         Главная
                     </a>
                 </li>
@@ -247,6 +248,122 @@
                                 class="btn btn-primary">
 
                             Отправить отзыв
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        @* Редактирование книги прямо на странице «Подробнее» (POST /book/{id}/edit) *@
+        <section class="edit-book-section">
+
+            <div class="add-review-placeholder">
+
+                <h3>
+                    Редактировать книгу
+                </h3>
+
+                <p>
+                    Изменения сохраняются в таблицу books базы данных books_db.
+                </p>
+
+                <form method="post"
+                      action="/book/@book.Id/edit"
+                      class="book-form review-form">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="edit-title">
+                                Название книги
+                            </label>
+
+                            <input type="text"
+                                   id="edit-title"
+                                   name="title"
+                                   maxlength="255"
+                                   required
+                                   value="@book.Title">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="edit-author">
+                                Автор
+                            </label>
+
+                            <input type="text"
+                                   id="edit-author"
+                                   name="author"
+                                   maxlength="255"
+                                   required
+                                   value="@book.Author">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="edit-genres">
+                                Жанры (можно выбрать несколько, Ctrl/Cmd + клик)
+                            </label>
+
+                            @* Выпадающий список жанров с мультивыбором:
+                            уже сохранённые у книги жанры отмечены selected *@
+                            <select id="edit-genres"
+                                    name="genres"
+                                    multiple
+                                    size="6">
+
+                                @foreach (var genre in BookRepository.Genres)
+                                {
+                                    if (selectedGenres.Contains(genre))
+                                    {
+                                        <option value="@genre" selected>@genre</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@genre">@genre</option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="edit-coverUrl">
+                                Ссылка на обложку (пусто — оставить текущую)
+                            </label>
+
+                            <input type="text"
+                                   id="edit-coverUrl"
+                                   name="coverUrl"
+                                   maxlength="500"
+                                   placeholder="@book.CoverUrl">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Сохранить изменения
 
                         </button>
 

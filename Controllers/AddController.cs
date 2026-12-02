@@ -23,7 +23,7 @@ namespace WebLab.Controllers
 
         // POST /add — реальная вставка новой книги в таблицу books
         [HttpPost("/add")]
-        public IActionResult Create(string title, string author, string genre,
+        public IActionResult Create(string title, string author, string[] genres,
                                     string coverUrl, IFormFile? cover,
                                     string reviewText, int? reviewRating, string reviewName)
         {
@@ -60,8 +60,17 @@ namespace WebLab.Controllers
                 finalCoverUrl = $"/covers/{fileName}";
             }
 
+            // Жанры: из выпадающего списка можно выбрать больше одного —
+            // сохраняем через запятую (например "Классика, Философия")
+            var genre = genres == null
+                ? string.Empty
+                : string.Join(", ", genres
+                    .Where(g => !string.IsNullOrWhiteSpace(g))
+                    .Select(g => g.Trim())
+                    .Distinct());
+
             var bookId = BookRepository.InsertBook(db, title, author,
-                                                   genre?.Trim() ?? string.Empty,
+                                                   genre,
                                                    finalCoverUrl);
 
             // Если в форме есть рецензия — сразу вставляем отзыв в reviews

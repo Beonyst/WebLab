@@ -3,7 +3,7 @@ USE books_db;
 
 INSERT INTO books (title, author, genre, cover_url) VALUES
 ('1984', 'Джордж Оруэлл', 'Антиутопия', '/images/1984.png'),
-('Бойцовский клуб', 'Чак Паланик', 'Роман', '/images/Fight-club.jpg'),
+('Бойцовский Клуб', 'Чак Паланик', 'Роман', '/images/Fight-club.jpg'),
 ('Гарри Поттер и философский камень', 'Джоан Роулинг', 'Фэнтези', '/images/Harry-Potter-and-the-Philosopher''s-Stone.jpg'),
 ('Над пропастью во ржи', 'Джером Д. Сэлинджер', 'Роман', '/images/catcher-in-the-rye.jpeg'),
 ('Преступление и наказание', 'Фёдор Достоевский', 'Классика', '/images/crime-and-punishment.jpg'),

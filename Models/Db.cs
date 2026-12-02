@@ -143,6 +143,93 @@ namespace WebLab.Models
             return reviews;
         }
 
+        // Количество отзывов в таблице reviews (для счётчика на главной)
+        public static int GetReviewCount(DbConfig db)
+        {
+            using var conn = db.CreateConnection();
+            conn.Open();
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT COUNT(*) FROM reviews";
+
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        // Обновление книги в таблице books (редактирование на странице «Подробнее»)
+        public static void UpdateBook(DbConfig db, int id, string title, string author,
+                                      string genre, string coverUrl)
+        {
+            using var conn = db.CreateConnection();
+            conn.Open();
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = @"
+                UPDATE books
+                SET title = @title, author = @author, genre = @genre, cover_url = @cover
+                WHERE id = @id";
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@title", title);
+            cmd.Parameters.AddWithValue("@author", author);
+            cmd.Parameters.AddWithValue("@genre", (object?)genre ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@cover", (object?)coverUrl ?? DBNull.Value);
+
+            cmd.ExecuteNonQuery();
+        }
+
+        // Список всех книг с фильтром по жанру (LIKE — жанров у книги может быть несколько)
+        public static List<Book> GetBooksByGenre(DbConfig db, string genre)
+        {
+            var books = new List<Book>();
+
+            using var conn = db.CreateConnection();
+            conn.Open();
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = @"
+                SELECT b.id, b.title, b.author, b.genre, b.cover_url,
+                       IFNULL(AVG(r.rating), 0) AS avg_rating
+                FROM books b
+                LEFT JOIN reviews r ON r.book_id = b.id
+                WHERE b.genre LIKE @pattern
+                GROUP BY b.id, b.title, b.author, b.genre, b.cover_url
+                ORDER BY b.id";
+            cmd.Parameters.AddWithValue("@pattern", "%" + genre + "%");
+
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                books.Add(new Book
+                {
+                    Id = reader.GetInt32(0),
+                    Title = reader.GetString(1),
+                    Author = reader.GetString(2),
+                    Genre = reader.IsDBNull(3) ? string.Empty : reader.GetString(3),
+                    CoverUrl = reader.IsDBNull(4) ? string.Empty : reader.GetString(4),
+                    AvgRating = reader.GetDouble(5)
+                });
+            }
+
+            return books;
+        }
+
+        // Справочник жанров для выпадающего списка (мультивыбор жанров у книги)
+        public static readonly string[] Genres =
+        {
+            "Классика",
+            "Фэнтези",
+            "Научная фантастика",
+            "Детектив",
+            "Романтика",
+            "Триллер",
+            "Ужасы",
+            "Биография",
+            "История",
+            "Философия",
+            "Психология",
+            "Антиутопия",
+            "Другое"
+        };
+
         // Вставка новой книги в таблицу books, возвращает id
         public static int InsertBook(DbConfig db, string title, string author,
                                      string genre, string coverUrl)

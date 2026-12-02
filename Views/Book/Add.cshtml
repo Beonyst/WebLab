@@ -1,3 +1,4 @@
+@using WebLab.Models
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -38,22 +39,14 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="genre">Жанр</label>
-                        <select id="genre" name="genre">
-                            <option value="">Выберите жанр</option>
-                            <option value="Классика">Классика</option>
-                            <option value="Фэнтези">Фэнтези</option>
-                            <option value="Научная фантастика">Научная фантастика</option>
-                            <option value="Детектив">Детектив</option>
-                            <option value="Романтика">Романтика</option>
-                            <option value="Триллер">Триллер</option>
-                            <option value="Ужасы">Ужасы</option>
-                            <option value="Биография">Биография</option>
-                            <option value="История">История</option>
-                            <option value="Философия">Философия</option>
-                            <option value="Психология">Психология</option>
-                            <option value="Антиутопия">Антиутопия</option>
-                            <option value="Другое">Другое</option>
+                        <label for="genres">Жанры (можно выбрать несколько, Ctrl/Cmd + клик)</label>
+                        @* Выпадающий список жанров с мультивыбором — у книги может быть больше одного жанра *@
+                        <select id="genres" name="genres" multiple size="6">
+                            @foreach (var genre in BookRepository.Genres)
+                            {
+                                <option value="@genre">@genre</option>
+                            }
+
                         </select>
                     </div>
 

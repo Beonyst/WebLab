@@ -1,6 +1,7 @@
 @using WebLab.Models
 @{
     var books = ViewData["Books"] as List<Book> ?? new List<Book>();
+    var selectedGenre = ViewData["SelectedGenre"] as string ?? string.Empty;
 
     string Stars(double rating)
     {
@@ -20,9 +21,9 @@
 <body>
     <header class="header">
         <nav class="nav container">
-            <a href="/index.html" class="logo">📚 Библиотекарь</a>
+            <a href="/" class="logo">📚 Библиотекарь</a>
             <ul class="nav-links">
-                <li><a href="/index.html">Главная</a></li>
+                <li><a href="/">Главная</a></li>
                 <li><a href="/catalog" class="active">Каталог</a></li>
                 <li><a href="/add">Добавить книгу</a></li>
             </ul>
@@ -32,10 +33,43 @@
     <main>
         <section class="featured-books container">
             <h2 class="section-title">Каталог книг</h2>
-            <p class="page-subtitle" style="text-align: center; margin-bottom: 3rem;">
+            <p class="page-subtitle" style="text-align: center; margin-bottom: 2rem;">
                 Все книги из базы данных books_db (@books.Count шт.)
             </p>
+
+            @* Фильтр по жанру — выпадающий список (жанры у книг через запятую) *@
+            <form method="get" action="/catalog" class="book-form review-form"
+                  style="max-width: 420px; margin: 0 auto 3rem;">
+                <div class="form-group">
+                    <label for="genre">Поиск по жанру</label>
+                    <div style="display: flex; gap: 0.75rem; align-items: stretch;">
+                        <select id="genre" name="genre" style="flex: 1;">
+                            <option value="">Все жанры</option>
+                            @foreach (var genre in BookRepository.Genres)
+                            {
+                                if (genre == selectedGenre)
+                                {
+                                    <option value="@genre" selected>@genre</option>
+                                }
+                                else
+                                {
+                                    <option value="@genre">@genre</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary">Найти</button>
+                    </div>
+                </div>
+            </form>
+
             <div class="books-grid">
+                @if (books.Count == 0)
+                {
+                    <p class="page-subtitle">
+                        По выбранному фильтру в базе данных книг не найдено.
+                        <a href="/catalog">Сбросить фильтр →</a>
+                    </p>
+                }
                 @foreach (var book in books)
                 {
                     <article class="book-card">

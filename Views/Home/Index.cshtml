@@ -1,0 +1,109 @@
+﻿@using WebLab.Models
+@{
+    var books = ViewData["Books"] as List<Book> ?? new List<Book>();
+    var reviewCount = (int)(ViewData["ReviewCount"] ?? 0);
+
+    // Последние добавленные книги — последние по id, не больше 5 карточек
+    var latest = books.OrderByDescending(b => b.Id).Take(5).ToList();
+
+    string Stars(double rating)
+    {
+        var full = (int)Math.Round(rating, MidpointRounding.AwayFromZero);
+        return new string('★', Math.Clamp(full, 0, 5)) + new string('☆', 5 - Math.Clamp(full, 0, 5));
+    }
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный книжный дневник | Главная</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="/" class="logo">📚 Библиотекарь</a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Главная</a></li>
+                <li><a href="/catalog">Каталог</a></li>
+                <li><a href="/add">Добавить книгу</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>«Книги — это корабли мысли, странствующие по волнам времени.»</h1>
+                <p class="hero-author">— Фрэнсис Бэкон</p>
+            </div>
+        </section>
+
+        @* Счётчики берутся из базы данных books_db, а не захардкожены нулями *@
+        <section class="stats container">
+            <div class="stats-card">
+                <span class="stats-number">@books.Count</span>
+                <span class="stats-label">Прочитано книг</span>
+            </div>
+            <div class="stats-card">
+                <span class="stats-number">@reviewCount</span>
+                <span class="stats-label">Написано рецензий</span>
+            </div>
+            <div class="stats-card">
+                <span class="stats-number">@books.Count(b => b.AvgRating == 0)</span>
+                <span class="stats-label">В планах</span>
+            </div>
+        </section>
+
+        <section class="featured-books container">
+            <h2 class="section-title">Последние добавленные книги</h2>
+            <div class="books-grid">
+                @if (latest.Count == 0)
+                {
+                    <p class="page-subtitle">
+                        В базе данных пока нет книг.
+                        <a href="/add">Добавьте первую книгу →</a>
+                    </p>
+                }
+                @foreach (var book in latest)
+                {
+                    <article class="book-card">
+                        <div class="book-cover">
+                            @if (!string.IsNullOrEmpty(book.CoverUrl))
+                            {
+                                <img src="@book.CoverUrl"
+                                     alt="@book.Title"
+                                     class="real-book-cover">
+                            }
+                        </div>
+                        <div class="book-info">
+                            <h3 class="book-title">@book.Title</h3>
+                            <p class="book-author">@book.Author</p>
+                            @if (!string.IsNullOrEmpty(book.Genre))
+                            {
+                                <p class="book-genre">@book.Genre</p>
+                            }
+                            <div class="book-rating">
+                                @foreach (var star in Stars(book.AvgRating))
+                                {
+                                    <span class="star">@star</span>
+                                }
+                            </div>
+                            @* Ссылка ведёт на /book/{id} — страница книги в базе данных *@
+                            <a href="/book/@book.Id" class="book-link">Подробнее →</a>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Личный книжный дневник - лабораторная работа по web.</p>
+        </div>
+    </footer>
+</body>
+</html>

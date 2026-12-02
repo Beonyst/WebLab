@@ -12,11 +12,17 @@ namespace WebLab.Controllers
             this.db = db;
         }
 
-        // GET /catalog — каталог книг тянется из базы данных (SELECT * из books)
+        // GET /catalog — каталог книг тянется из базы данных (SELECT * из books).
+        // ?genre=Классика — фильтр по жанру из выпадающего списка.
         [HttpGet("/catalog")]
-        public IActionResult Index()
+        public IActionResult Index(string? genre = null)
         {
-            ViewData["Books"] = BookRepository.GetBooks(db);
+            genre = (genre ?? string.Empty).Trim();
+
+            ViewData["Books"] = string.IsNullOrEmpty(genre)
+                ? BookRepository.GetBooks(db)
+                : BookRepository.GetBooksByGenre(db, genre);
+            ViewData["SelectedGenre"] = genre;
             return View("~/Views/Book/Catalog.cshtml");
         }
     }
