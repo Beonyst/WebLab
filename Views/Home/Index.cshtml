@@ -4,7 +4,7 @@
     var reviewCount = (int)(ViewData["ReviewCount"] ?? 0);
 
     // Последние добавленные книги — последние по id, не больше 5 карточек
-    var latest = books.OrderByDescending(b => b.Id).Take(5).ToList();
+    var latest = books.OrderByDescending(b => b.Id).Take(4).ToList();
 
     string Stars(double rating)
     {
@@ -105,5 +105,7 @@
             <p>&copy; 2026 Личный книжный дневник - лабораторная работа по web.</p>
         </div>
     </footer>
+    @* Сортировка карточек по жанру на чистом JavaScript (без перезагрузки страницы) *@
+    <script src="/genre-sort.js"></script>
 </body>
 </html>

@@ -23,9 +23,9 @@ const server = http.createServer((req, res) => {
     // Parse URL
     let urlPath = req.url.split('?')[0];
 
-    // Default to index.html for root
+    // Default to index for root
     if (urlPath === '/') {
-        urlPath = '/index.html';
+        urlPath = '/index.cshtml';
     }
 
     // Build file path

@@ -778,3 +778,52 @@ html {
 .add-review-placeholder > p {
     text-align: center;
 }
+
+/* --- Сортировка по жанру (genre-sort.js) --- */
+.genre-sort {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 auto 2rem;
+}
+
+.genre-sort-label {
+    color: #666;
+    font-weight: 600;
+}
+
+.genre-sort-select {
+    min-width: 220px;
+}
+
+/* Живой поиск по названию и автору (search.js) */
+.search-panel .form-group {
+    margin-bottom: 1rem;
+}
+
+.search-panel input[type="text"] {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: var(--radius-md, 8px);
+    font-size: 1rem;
+}
+
+    .search-panel input[type="text"]:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+.search-info {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+}
+
+.search-empty {
+    text-align: center;
+    grid-column: 1 / -1;
+}

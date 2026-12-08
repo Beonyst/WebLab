@@ -62,7 +62,20 @@
                 </div>
             </form>
 
-            <div class="books-grid">
+            @* Живой поиск по названию и автору — реализуется на JavaScript (search.js) *@
+            <div class="book-form review-form search-panel" style="max-width: 640px; margin: 0 auto 3rem;">
+                <div class="form-group">
+                    <label for="search-title">Поиск по названию книги</label>
+                    <input type="text" id="search-title" placeholder="Например: 1984 или Гэтсби" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="search-author">Поиск по автору</label>
+                    <input type="text" id="search-author" placeholder="Например: Оруэлл или Достоевский" autocomplete="off">
+                </div>
+                <p class="search-info" id="search-info"></p>
+            </div>
+
+            <div class="books-grid" id="books-grid">
                 @if (books.Count == 0)
                 {
                     <p class="page-subtitle">
@@ -72,7 +85,7 @@
                 }
                 @foreach (var book in books)
                 {
-                    <article class="book-card">
+                    <article class="book-card" data-title="@book.Title" data-author="@book.Author">
                         <div class="book-cover">
                             @if (!string.IsNullOrEmpty(book.CoverUrl))
                             {
@@ -104,5 +117,9 @@
             <p>&copy; Личный книжный дневник - лабораторная работа по web.</p>
         </div>
     </footer>
+
+    <script src="/search.js"></script>
+    @* Сортировка карточек по жанру на чистом JavaScript (без перезагрузки страницы) *@
+    <script src="/genre-sort.js"></script>
 </body>
 </html>
